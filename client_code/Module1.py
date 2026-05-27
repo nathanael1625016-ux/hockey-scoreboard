@@ -4,6 +4,7 @@ import anvil.users
 import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
+import Module1
 
 home_team_name = "Home Team"
 away_team_name = "Away Team"

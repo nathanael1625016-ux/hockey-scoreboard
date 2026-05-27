@@ -6,6 +6,15 @@ import anvil.users
 import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
+home_team_name = "Home Team"
+away_team_name = "Away Team"
+home_score = 0
+away_score = 0
+is_logged_in = False
+panel_controls.enabled = is_logged_in
+panel_controls.visible = is_logged_in
+lbl_new_score_home.text = str(home_score)
+lbl_new_score_away.text = str(away_score)
 
 
 class editpage(editpageTemplate):
@@ -32,8 +41,23 @@ class editpage(editpageTemplate):
 
   @handle("btn_add_home", "click")
   def btn_add_home_click(self, **event_args):
-    setattr(Module1, 'home_score', Module1.home_score+1) or setattr(self.lbl_edit_home_score, 'text', str(Module1.home_score))
+    setattr(Module1, 'home_score', Module1.home_score+1) or setattr(self.lbl_new_score_home, 'text', str(Module1.home_score))
 
   @handle("btn_min_home", "click")
   def btn_min_home_click(self, **event_args):
-    setattr(Module1, 'home_score', Module1.home_score) or setattr(self.lbl_edit_home_score, 'text', str(Module1.home_score))
+    setattr(Module1, 'home_score', Module1.home_score-1 if Module1.home_score > 1 else 0) or setattr(self.lbl_new_score_home, 'text', str(Module1.home_score))
+  @handle("btn_add_away", "click")
+  def btn_add_away_click(self, **event_args):
+    setattr(Module1, 'away_score', Module1.away_score+1) or setattr(self.lbl_new_score_away, 'text', str(Module1.away_score))
+
+  @handle("btn_min_home", "click")
+  def btn_min_away_click(self, **event_args):
+    setattr(Module1, 'away_score', Module1.away_score-1 if Module1.away_score > 1 else 0) or setattr(self.lbl_new_score_away, 'text', str(Module1.away_score))
+
+  @handle("btn_reset", "click")
+  def btn_reset_click(self, **event_args):
+    setattr(Module1, 'home_team_name', "Home Team") or setattr(Module1, 'away_team_name', "Away Team") or setattr(Module1, 'home_score', 0) or setattr(Module1, 'away_score', 0) or setattr(Module1, 'period', 1) or setattr(self.lbl_edit_home_score, 'text', "0") or setattr(self.lbl_edit_away_score, 'text', "0") or anvil.Notification("Done").show()
+
+  @handle("btn_back", "click")
+  def btn_back_click(self, **event_args):
+    open_form('homepage')
