@@ -142,18 +142,21 @@ components:
       name: column_panel_2
       properties: {visible: true}
       type: ColumnPanel
-    - layout_properties: {col_xs: 5, row: NUOXLX, width_xs: 3}
+    - layout_properties: {col_xs: 3, row: NUOXLX, width_xs: 3}
       name: btn_reset
       properties: {text: Reset}
+      type: Button
+    - layout_properties: {col_xs: 7, row: NUOXLX, width_xs: 3}
+      name: btn_save_homepage
+      properties: {text: save}
       type: Button
     layout_properties: {grid_position: 'ZOIBQO,CMSRYU'}
     name: grid_panel_1
     properties: {}
     type: GridPanel
-  data_bindings:
-  - {code: 'self.item[''Module1.is_logged_in'']', property: visible, writeback: false}
+  data_bindings: []
   layout_properties: {slot: default}
-  name: content_panel
+  name: panel_controls
   properties: {visible: false}
   type: ColumnPanel
 - components:

@@ -18,7 +18,7 @@ components:
           text: '20:00'
         type: Label
       - layout_properties: {}
-        name: lbl_period_display
+        name: lbl_period
         properties:
           bold: true
           font_size: 14
@@ -26,6 +26,10 @@ components:
             margin: [null, 24, null, null]
           text: 'Period : 1'
         type: Label
+      - layout_properties: {}
+        name: btn_start
+        properties: {background: 'theme:White', text: Start}
+        type: Button
       name: flow_panel_1
       properties: {}
       type: FlowPanel
@@ -92,8 +96,8 @@ components:
   type: ColumnPanel
 - components:
   - layout_properties: {}
-    name: btn_save_data
-    properties: {background: 'theme:White', text: Save}
+    name: btn_stats
+    properties: {background: 'theme:White', text: Stats}
     type: Button
   layout_properties: {slot: nav-right}
   name: navbar_links
