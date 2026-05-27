@@ -1,0 +1,109 @@
+components:
+- components:
+  - components:
+    - components:
+      - layout_properties: {}
+        name: label_2
+        properties:
+          spacing:
+            padding: [null, 260, null, null]
+        type: Label
+      - layout_properties: {}
+        name: lbl_timer
+        properties:
+          bold: true
+          font_size: 14
+          spacing:
+            padding: [null, 168, null, null]
+          text: '20:00'
+        type: Label
+      - layout_properties: {}
+        name: lbl_period_display
+        properties:
+          bold: true
+          font_size: 14
+          spacing:
+            margin: [null, 24, null, null]
+          text: 'Period : 1'
+        type: Label
+      name: flow_panel_1
+      properties: {}
+      type: FlowPanel
+    - layout_properties: {}
+      name: lbl_name
+      properties: {align: center, bold: true, font_size: 30, text: National Hockey League}
+      type: Label
+    layout_properties: {grid_position: 'INJHXX,BCAJTE'}
+    name: linear_panel_1
+    properties: {}
+    type: LinearPanel
+  - components:
+    - components:
+      - data_bindings:
+        - {code: 'self.item[''Module1.home_team_name'']', property: text, writeback: false}
+        layout_properties: {grid_position: 'THUXRE,XBGJBV'}
+        name: lbl_home_name
+        properties: {align: center, bold: true, font_size: 40, role: headline, text: Home Team}
+        type: Label
+      - data_bindings:
+        - {code: 'self.item[str(''Module1.home_team_score)'')]', property: text, writeback: false}
+        layout_properties: {grid_position: 'BWXTZR,WYYGLD'}
+        name: lbl_home_score
+        properties:
+          align: center
+          bold: true
+          font_size: 200
+          spacing:
+            padding: [null, null, null, 0]
+          text: '0'
+        type: Label
+      layout_properties: {col_xs: 1, row: VMRWWS, width_xs: 5}
+      name: column_panel_1
+      properties:
+        spacing:
+          padding: [null, null, null, 114]
+      type: ColumnPanel
+    - components:
+      - data_bindings:
+        - {code: 'self.item[''Module1.away_team_name'']', property: text, writeback: false}
+        layout_properties: {grid_position: 'RUEQZS,OEGSUB'}
+        name: lbl_away_name
+        properties: {align: center, bold: true, font_size: 40, role: headline, text: Away Team}
+        type: Label
+      - data_bindings:
+        - {code: 'self.item[str(''Module1.away_team_score)'')]', property: text, writeback: false}
+        layout_properties: {grid_position: 'TAFYKT,CIULBS'}
+        name: lbl_away_score
+        properties: {align: center, bold: true, font_size: 200, text: '0'}
+        type: Label
+      layout_properties: {col_xs: 6, row: VMRWWS, width_xs: 4}
+      name: column_panel_2
+      properties:
+        spacing:
+          padding: [null, '0', null, null]
+      type: ColumnPanel
+    layout_properties: {grid_position: 'NTQGWE,FUHLOM'}
+    name: grid_panel_1
+    properties: {}
+    type: GridPanel
+  layout_properties: {slot: default}
+  name: content_panel
+  properties: {background: 'theme:Primary 700'}
+  type: ColumnPanel
+- components:
+  - layout_properties: {}
+    name: btn_save_data
+    properties: {background: 'theme:White', text: Save}
+    type: Button
+  layout_properties: {slot: nav-right}
+  name: navbar_links
+  properties: {}
+  type: FlowPanel
+- layout_properties: {slot: top-left-btn}
+  name: btn_go_edit
+  properties: {background: 'theme:White', bold: false, text: edit, visible: true}
+  type: Button
+container:
+  properties: {html: '@theme:standard-page.html'}
+  type: HtmlTemplate
+is_package: true

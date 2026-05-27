@@ -1,4 +1,73 @@
 allow_embedding: false
+db_schema:
+  scoreboard_settings:
+    client: none
+    columns:
+    - admin_ui: {width: 200}
+      client_hidden: false
+      name: home_name
+      type: string
+    - admin_ui: {width: 200}
+      client_hidden: false
+      name: away_name
+      type: string
+    - admin_ui: {width: 200}
+      client_hidden: false
+      name: home_score
+      type: number
+    - admin_ui: {width: 200}
+      client_hidden: false
+      name: away_score
+      type: number
+    - admin_ui: {width: 200}
+      client_hidden: false
+      name: period
+      type: number
+    indexes: []
+    server: full
+    title: scoreboard_settings
+  users:
+    client: none
+    columns:
+    - admin_ui: {width: 200}
+      client_hidden: false
+      name: email
+      type: string
+    - admin_ui: {width: 200}
+      client_hidden: true
+      name: enabled
+      type: bool
+    - admin_ui: {width: 200}
+      client_hidden: true
+      name: last_login
+      type: datetime
+    - admin_ui: {width: 200}
+      client_hidden: true
+      name: password_hash
+      type: string
+    - admin_ui: {width: 200}
+      client_hidden: true
+      name: n_password_failures
+      type: number
+    - admin_ui: {width: 200}
+      client_hidden: true
+      name: confirmed_email
+      type: bool
+    - admin_ui: {width: 200}
+      client_hidden: true
+      name: remembered_logins
+      type: simpleObject
+    - admin_ui: {width: 200}
+      client_hidden: true
+      name: mfa
+      type: simpleObject
+    - admin_ui: {width: 200}
+      client_hidden: true
+      name: signed_up
+      type: datetime
+    indexes: []
+    server: full
+    title: users
 name: Material Design 4
 package_name: Material_Design_4
 runtime_options:
@@ -10,4 +79,11 @@ services:
 - client_config: {enable_v2: true}
   server_config: {}
   source: /runtime/services/tables.yml
-startup_form: Form1
+- client_config: {allow_mfa_email_reset: false, allow_remember_me: true, allow_signup: true, confirm_email: true, enable_automatically: true, mfa_timeout_days: 1, remember_me_days: 1, require_mfa: false, require_secure_passwords: true, use_email: true, use_google: true, use_token: false}
+  server_config: {user_table: users}
+  source: /runtime/services/anvil/users.yml
+- client_config: {}
+  server_config: {}
+  source: /runtime/services/google.yml
+startup: {module: homepage, type: form}
+startup_form: null

@@ -1,0 +1,175 @@
+components:
+- components:
+  - components:
+    - components:
+      - layout_properties: {grid_position: 'SRLSNG,VAFBSQ'}
+        name: txt_edit_home_name
+        properties: {align: center, bold: false, font_size: 20, text: Edit Home Team name, visible: true}
+        type: TextBox
+      - layout_properties: {grid_position: 'UYEJFE,XGDIZC'}
+        name: new_name_home
+        properties: {align: center, bold: false, font_size: 31, text: Home Team}
+        type: Label
+      - layout_properties: {grid_position: 'WXJIEX,YOUKMU'}
+        name: btn_edit_home_name
+        properties: {enabled: true, text: Update}
+        type: Button
+      - layout_properties: {grid_position: 'NEPHUQ,HYEEAP'}
+        name: lbl_new_score_home
+        properties: {align: center, bold: true, font_size: 200, text: '0'}
+        type: Label
+      - components:
+        - layout_properties: {}
+          name: btn_add_home
+          properties:
+            font: ''
+            font_size: 50
+            spacing:
+              padding: [null, null, null, 102]
+            text: +
+          type: Button
+        - layout_properties: {}
+          name: btn_min_home
+          properties:
+            align: center
+            font_size: 50
+            spacing:
+              margin: [null, null, null, '0']
+              padding: [null, null, 18, 19]
+            text: '-'
+          type: Button
+        layout_properties: {grid_position: 'JFQVGD,ZONSQE'}
+        name: flow_panel_1
+        properties: {}
+        type: FlowPanel
+      data_bindings: []
+      layout_properties: {col_xs: 0, row: WIDNSK, width_xs: 4}
+      name: column_panel_1
+      properties:
+        spacing:
+          margin: [null, 0, null, null]
+          padding: [null, 0, null, 0]
+        visible: true
+      type: ColumnPanel
+    - components:
+      - layout_properties: {width: 270.8}
+        name: txt_edit_period
+        properties:
+          align: center
+          font_size: 20
+          margin: [127, null, null, null]
+          text: Edit the period
+        type: TextBox
+      - layout_properties: {}
+        name: lbl_new_period
+        properties:
+          align: center
+          font_size: 80
+          spacing:
+            padding: [null, null, null, 130]
+          text: '1'
+        type: Label
+      - components:
+        - layout_properties: {}
+          name: btn_add_period
+          properties:
+            font: ''
+            font_size: 50
+            spacing:
+              padding: [null, null, null, 102]
+            text: +
+          type: Button
+        layout_properties: {}
+        name: flow_panel_4
+        properties: {}
+        type: FlowPanel
+      - layout_properties: {}
+        name: btn_min_period
+        properties:
+          align: center
+          font_size: 50
+          spacing:
+            margin: [null, null, null, '0']
+            padding: [null, null, 18, 19]
+          text: '-'
+        type: Button
+      data_bindings: []
+      layout_properties: {col_xs: 4, row: WIDNSK, width_xs: 4}
+      name: flow_panel_3
+      properties: {visible: true}
+      type: FlowPanel
+    - components:
+      - layout_properties: {grid_position: 'WYRJBE,FIXZYS'}
+        name: txt_edit_away_name
+        properties: {align: center, font_size: 20, text: Edit Away Team name, visible: true}
+        type: TextBox
+      - layout_properties: {grid_position: 'RHVOYP,IMUIEX'}
+        name: lbl_new_name_away
+        properties: {align: center, bold: false, font_size: 30, text: Away Team}
+        type: Label
+      - layout_properties: {grid_position: 'ZGNZSQ,GUQINZ'}
+        name: btn_edit_away_name
+        properties: {text: Update}
+        type: Button
+      - layout_properties: {grid_position: 'ITWDZN,OCACZC'}
+        name: lbl_new_score_away
+        properties: {align: center, bold: true, font_size: 200, text: '0'}
+        type: Label
+      - components:
+        - layout_properties: {}
+          name: btn_add_away
+          properties:
+            font: ''
+            font_size: 50
+            spacing:
+              padding: [null, null, null, 102]
+            text: +
+          type: Button
+        - layout_properties: {}
+          name: btn_min_away
+          properties:
+            font_size: 50
+            spacing:
+              margin: [null, null, null, '0']
+              padding: [null, null, 18, 19]
+            text: '-'
+          type: Button
+        layout_properties: {grid_position: 'ZWYIMS,EPJTVL'}
+        name: flow_panel_2
+        properties: {}
+        type: FlowPanel
+      layout_properties: {col_xs: 8, row: WIDNSK, width_xs: 4}
+      name: column_panel_2
+      properties: {visible: true}
+      type: ColumnPanel
+    - layout_properties: {col_xs: 5, row: NUOXLX, width_xs: 3}
+      name: btn_reset
+      properties: {text: Reset}
+      type: Button
+    layout_properties: {grid_position: 'ZOIBQO,CMSRYU'}
+    name: grid_panel_1
+    properties: {}
+    type: GridPanel
+  data_bindings:
+  - {code: 'self.item[''Module1.is_logged_in'']', property: visible, writeback: false}
+  layout_properties: {slot: default}
+  name: content_panel
+  properties: {visible: false}
+  type: ColumnPanel
+- components:
+  - layout_properties: {}
+    name: btn_back
+    properties: {background: 'theme:White', text: Back}
+    type: Button
+  layout_properties: {slot: nav-right}
+  name: navbar_links
+  properties: {}
+  type: FlowPanel
+- layout_properties: {slot: top-left-btn}
+  name: btn_login
+  properties: {background: 'theme:White', text: Login}
+  type: Button
+container:
+  properties: {html: '@theme:standard-page.html'}
+  type: HtmlTemplate
+is_package: true
