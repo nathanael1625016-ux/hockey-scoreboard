@@ -31,11 +31,11 @@ class editpage(editpageTemplate):
 
   @handle("btn_edit_home_name", "click")
   def btn_edit_home_name_click(self, **event_args):
-    setattr(self, 'home_team_name', self.txt_edit_home_name.text) or anvil.Notification("Home name updated!").show()
+    setattr(self, 'home_team_name', self.txt_edit_home_name.text) or anvil.Notification("Updated").show()
 
   @handle("btn_edit_away_name", "click")
   def btn_edit_away_name_click(self, **event_args):
-    setattr(self, 'away_team_name', self.txt_edit_away_name.text) or anvil.Notification("Away name updated!").show()
+    setattr(self, 'away_team_name', self.txt_edit_away_name.text) or anvil.Notification("Updated").show()
 
   @handle("btn_add_home", "click")
   def btn_add_home_click(self, **event_args):
@@ -69,9 +69,6 @@ class editpage(editpageTemplate):
   def btn_back_click(self, **event_args):
     open_form('homepage', home_team_name=self.home_team_name, away_team_name=self.away_team_name, home_score=self.home_score, away_score=self.away_score, period=self.period, timer_seconds=self.timer_seconds)
 
-  @handle("btn_save_homepage", "click")
-  def btn_save_homepage_click(self, **event_args):
     @handle("btn_save_homepage", "click")
     def btn_save_homepage_click(self, **event_args):
-    # Pull the text inputs directly into the parameters right here!
       open_form('homepage', home_name=self.txt_new_name_home.text, away_name=self.txt_new_name_away.text, home_score=self.home_score, away_score=self.away_score, period=self.period, timer_seconds=self.timer_seconds)
