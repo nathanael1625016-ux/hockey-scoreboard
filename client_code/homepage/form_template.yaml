@@ -104,7 +104,7 @@ components:
   properties: {}
   type: FlowPanel
 - layout_properties: {slot: top-left-btn}
-  name: btn_go_edit
+  name: btn_edit
   properties: {background: 'theme:White', bold: false, text: edit, visible: true}
   type: Button
 container:

@@ -28,8 +28,8 @@ class homepage(homepageTemplate):
     self.lbl_period.text = "Period: " + str(self.period)
     self.lbl_timer.text = f"{self.timer_seconds // 60:02d}:{self.timer_seconds % 60:02d}"
 
-  @handle("btn_go_edit", "click")
-  def btn_go_edit_click(self, **event_args):
+  @handle("btn_edit", "click")
+  def btn_edit_click(self, **event_args):
     open_form('editpage', home_team_name=self.home_name, away_team_name=self.away_name, home_score=self.home_score, away_score=self.away_score, period=self.period, timer_seconds=self.timer_seconds)
 
   @handle("btn_start", "click")
@@ -39,6 +39,3 @@ class homepage(homepageTemplate):
   @handle("btn_stats", "click")
   def btn_stats_click(self, **event_args):
     anvil.Notification(f"Current Match State: {self.home_name} {self.home_score} - {self.away_score} {self.away_name} (Period {self.period})").show()
-
-
- 
