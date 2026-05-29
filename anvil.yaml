@@ -33,7 +33,7 @@ db_schema:
       client_hidden: false
       name: email
       type: string
-    - admin_ui: {width: 200}
+    - admin_ui: {width: 177.96}
       client_hidden: true
       name: enabled
       type: bool
@@ -55,16 +55,16 @@ db_schema:
       type: bool
     - admin_ui: {width: 200}
       client_hidden: true
-      name: remembered_logins
-      type: simpleObject
-    - admin_ui: {width: 200}
-      client_hidden: true
       name: mfa
       type: simpleObject
     - admin_ui: {width: 200}
       client_hidden: true
       name: signed_up
       type: datetime
+    - admin_ui: {}
+      client_hidden: null
+      name: email_confirmation_key
+      type: string
     indexes: []
     server: full
     title: users
