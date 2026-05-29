@@ -38,4 +38,4 @@ class homepage(homepageTemplate):
 
   @handle("btn_stats", "click")
   def btn_stats_click(self, **event_args):
-    anvil.Notification(f"Current Match State: {self.home_name} {self.home_score} - {self.away_score} {self.away_name} (Period {self.period})").show()
+    anvil.Notification(f"Match State: {self.home_name} {self.home_score} - {self.away_score} {self.away_name} (Period {self.period})").show()
